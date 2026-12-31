@@ -4,7 +4,7 @@ Publisher: Trisha Pancho <br>
 Connector Version: 1.0.2 <br>
 Product Vendor: NIST <br>
 Product Name: NVD <br>
-Minimum Product Version: 5.3.2.88192
+Minimum Product Version: 7.0.0
 
 App to query NIST for CVEs
 
