@@ -1,7 +1,7 @@
 # NIST NVD
 
 Publisher: Trisha Pancho <br>
-Connector Version: 1.0.2 <br>
+Connector Version: 1.1.0 <br>
 Product Vendor: NIST <br>
 Product Name: NVD <br>
 Minimum Product Version: 7.0.0
