@@ -1,4 +1,4 @@
-# File: nistnvd_connector.py
+# This source file is nistnvd_connector.py.
 
 # Copyright (c) Trisha Pancho, 2023-2026
 
@@ -149,7 +149,6 @@ class NistNvdConnector(BaseConnector):
         try:
             r = request_func(
                 url,
-                # auth=(username, password),  # basic authentication
                 verify=config.get("verify_server_cert", True),
                 **kwargs,
             )
@@ -206,7 +205,6 @@ class NistNvdConnector(BaseConnector):
         cve = param["cve"]
 
         # Optional values should use the .get() function
-        # optional_parameter = param.get('optional_parameter', 'default_value')
 
         endpoint = "/rest/json/cves/" + self._api_version + "?cveId=" + cve
 
@@ -218,7 +216,6 @@ class NistNvdConnector(BaseConnector):
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
             # for now the return is commented out, but after implementation, return from here
-            # return action_result.get_status()
             # pass
             return action_result.get_status()
 
@@ -228,15 +225,12 @@ class NistNvdConnector(BaseConnector):
         action_result.add_data(response)
 
         # Add a dictionary that is made up of the most important values from data into the summary
-        # summary = action_result.update_summary({})
-        # summary['num_data'] = len(action_result['data'])
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
         return action_result.set_status(phantom.APP_SUCCESS)
 
         # For now return Error with a message, in case of success we don't set the message, but use the summary
-        # return action_result.set_status(phantom.APP_ERROR, "Action not yet implemented")
 
     def handle_action(self, param):
         ret_val = phantom.APP_SUCCESS
